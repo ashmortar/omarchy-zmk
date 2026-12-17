@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Every fact comes from script/zmk-status on a timer. ARCHITECTURE.md
@@ -43,11 +44,11 @@ Panel {
   readonly property string address: status && status.address ? status.address : macAddress
   readonly property string displayName: status && status.name ? status.name : deviceName
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
-  readonly property color trackColor: Style.selectedFillFor(foreground, Color.accent)
+  readonly property color trackColor: Style.selectedFillFor(foreground, Commons.Color.accent)
   // With percentages the button paints a text block wider than an icon, so
   // the open-panel mark takes the painted width instead of a slot fraction.
   readonly property real openPanelIndicatorWidth: showPercent && !button.vertical ? button.glyphPaintedWidth : 0
@@ -149,7 +150,7 @@ Panel {
   }
 
   function batteryColor(b) {
-    if (b && b.charging === true) return Color.accent
+    if (b && b.charging === true) return Commons.Color.accent
     return batteryLow(b) ? root.urgent : root.foreground
   }
 
@@ -282,7 +283,7 @@ Panel {
     // 0.8 is roughly the painted width of two digits and a space at the
     // bar font, one slot per battery instance shown.
     slotSize: Style.bar.iconSlot * (root.showPercent && !vertical && root.batteries.length > 0 ? 1 + 0.8 * root.batteries.length : 1)
-    foreground: root.wired ? Color.accent : (root.bar ? root.bar.barForeground : Color.foreground)
+    foreground: root.wired ? Commons.Color.accent : (root.bar ? root.bar.barForeground : Commons.Color.foreground)
     dimmed: !root.connected || root.failed
     active: root.anyLow
     tooltipText: root.tooltipText()
@@ -335,7 +336,7 @@ Panel {
           iconComponent: Component {
             Text {
               text: "󰌌"
-              color: root.wired ? Color.accent : root.foreground
+              color: root.wired ? Commons.Color.accent : root.foreground
               font.family: root.fontFamily
               font.pixelSize: Style.font.display
             }
